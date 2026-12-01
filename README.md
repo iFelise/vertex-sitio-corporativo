@@ -1,101 +1,80 @@
-# VERTEX: sitio web corporativo (proyecto demostrativo)
+# VERTEX: sitio web corporativo
 
-> **Proyecto de portafolio.** VERTEX Ingeniería & Mantenimiento es una empresa **ficticia**. Los datos, los proyectos y los testimonios son de ejemplo.
+Sitio corporativo para una empresa de mantenimiento industrial, instalaciones eléctricas y obra civil en Medellín, diseñado para convertir visitas en solicitudes de visita técnica.
 
-Sitio corporativo para una empresa de mantenimiento industrial, electricidad y obra civil en Medellín. Su objetivo es **convertir visitas en solicitudes de visita técnica**.
+> **Proyecto demostrativo.** VERTEX Ingeniería & Mantenimiento es una empresa ficticia; los datos, los casos y los testimonios son de ejemplo.
 
-## El problema
-Muchas empresas de servicios técnicos dependen de recomendaciones y redes sociales. No tienen un lugar donde explicar qué hacen, mostrar resultados medibles y recibir solicitudes completas.
+## El reto
 
-## La solución
-- **Portada con un plano técnico animado** de una planta. Cada letra (A–F) señala un servicio, y la lista de servicios usa las mismas letras.
-- **Cajetín del plano** con los datos clave: cobertura, tiempo de respuesta a emergencias, plazo de cotización y años de operación.
-- **Casos con resultado medido**, con el problema, lo que se hizo y lo que cambió.
-- **Formulario de cotización**:
-  - validación en el servidor, con un resumen de errores enlazado a cada campo;
-  - el foco va al resultado después de enviar;
-  - defensa contra bots en capas: campo trampa, trampa de tiempo, límite de envíos por IP y Cloudflare Turnstile opcional;
-  - envío de correo opcional con Resend.
-- **Política de datos personales** (`/privacidad`) según la Ley 1581 de 2012, enlazada desde el formulario y el pie de página.
-- **Contacto directo**: botón de WhatsApp y línea de emergencias visible en todas las páginas.
-- **SEO técnico**: metadatos por página, imagen Open Graph generada, `sitemap.xml`, `robots.txt` y datos estructurados de schema.org (`HomeAndConstructionBusiness`).
-- **Accesibilidad**: navegación por teclado, foco visible, menú que se cierra con Escape, áreas táctiles de 44 px o más, enlace para saltar al contenido y animación desactivada con `prefers-reduced-motion`.
-- **Seguridad**: Content Security Policy, HSTS, protección contra clickjacking, sin datos personales en los logs, secretos solo en variables de entorno y 0 dependencias vulnerables. Detalle completo en **[AUDITORIA.md](AUDITORIA.md)**.
+Las empresas de servicios técnicos suelen depender de recomendaciones y redes sociales. Les falta un lugar propio donde explicar qué hacen, mostrar resultados medibles y recibir solicitudes completas, en lugar de mensajes sueltos por WhatsApp.
 
-## Decisiones de diseño
+El sitio resuelve tres necesidades:
+
+- **Explicar los servicios** de forma clara para un jefe de mantenimiento o un gerente de planta.
+- **Generar confianza** con casos medidos, tiempos de respuesta y certificaciones.
+- **Recibir solicitudes listas para cotizar**, con los datos necesarios desde el primer contacto.
+
+## Funcionalidades
+
+**Contenido y navegación**
+- Portada con un plano técnico animado de una planta industrial: cada letra (A–F) señala el equipo que atiende cada servicio, y la lista de servicios usa las mismas letras.
+- Cajetín del plano con los datos clave de la empresa: cobertura, respuesta a emergencias, plazo de cotización y años de operación.
+- Páginas de servicios, proyectos (con el problema, la solución y el resultado medido), empresa y contacto.
+- Política de tratamiento de datos personales según la Ley 1581 de 2012.
+- Botón de WhatsApp y línea de emergencias visibles en todo el sitio.
+
+**Formulario de cotización**
+- Validación en el servidor, con un resumen de errores enlazado a cada campo y el foco movido al resultado.
+- Defensa contra spam en capas: campo trampa, control de tiempo de llenado, límite de envíos por IP y verificación opcional con Cloudflare Turnstile.
+- Envío de las solicitudes por correo con Resend.
+- Funciona incluso con JavaScript desactivado.
+
+**SEO**
+- Metadatos y URL canónica por página, imagen para redes sociales generada automáticamente, `sitemap.xml`, `robots.txt` y datos estructurados de schema.org (`HomeAndConstructionBusiness`).
+
+## Diseño
+
 | | |
 |---|---|
-| Concepto | "Plano técnico": la estética de un plano de ingeniería, el lenguaje visual del cliente |
-| Tipografía | Barlow Condensed para títulos y Barlow para el texto (una sola familia inspirada en señalización vial) |
+| Concepto | **Plano técnico**: la estética de un plano de ingeniería, el lenguaje visual del propio cliente |
+| Tipografía | Barlow Condensed para títulos y Barlow para el texto, una familia inspirada en la señalización vial |
 | Color | Papel de dibujo `#F1F3F0`, tinta `#13233A`, trazo de plano `#3D6A99` y naranja de señalización `#C8410F`, reservado para emergencias y referencias |
-| Animación | Una sola: el plano se dibuja al cargar la portada |
+| Movimiento | Una sola animación: el plano se dibuja al cargar la portada, y se desactiva si el usuario prefiere menos movimiento |
 
-## Stack
-| Capa | Tecnología | Por qué |
+## Tecnologías
+
+| Capa | Tecnología | Motivo |
 |---|---|---|
-| Frontend | **Next.js 16 (React 19) + TypeScript** | Páginas estáticas rápidas, buen SEO y despliegue gratuito en Vercel |
-| Estilos | **Tailwind CSS 4** | Tokens de diseño en un solo lugar (`globals.css`) |
-| Backend | **Server Actions de Next.js** | Procesa el formulario sin montar un servidor aparte |
-| Validación | **Zod 4** | Reglas tipadas, compartidas entre el formulario y el servidor |
-| Pruebas | **Vitest + Playwright + axe** | 23 pruebas unitarias y 46 de navegador (escritorio y celular): enlaces, SEO, rendimiento, teclado, sin JavaScript y accesibilidad WCAG 2.1 AA |
-| Anti-bots | **Cloudflare Turnstile** (opcional) | Verificación sin acertijos para la mayoría de personas |
-| Correo | **Resend** (opcional) | Envía las solicitudes al correo de la empresa |
+| Frontend | Next.js 16 (React 19) y TypeScript | Páginas estáticas rápidas y buen posicionamiento en buscadores |
+| Estilos | Tailwind CSS 4 | Sistema de diseño centralizado en tokens |
+| Backend | Server Actions de Next.js | Procesa el formulario sin un servidor aparte |
+| Validación | Zod 4 | Reglas tipadas y compartidas entre el formulario y el servidor |
+| Pruebas | Vitest, Playwright y axe | Pruebas unitarias, de navegador y de accesibilidad |
+| Integraciones | Resend y Cloudflare Turnstile | Envío de correos y verificación anti-bots |
 
-## Adaptarlo a un cliente
-- **Contenido**: casi todo está en **`src/lib/site.ts`**: textos, servicios, proyectos, cifras, teléfono y WhatsApp.
-- **Colores y tipografía**: `src/app/globals.css` (bloque `@theme`) y `src/app/layout.tsx`.
-- **Ilustración**: `src/components/PlantDrawing.tsx`, el plano de la portada.
+## Calidad
 
-## Ejecutar en local
-Requisitos: Node.js 20 o superior.
+- **Pruebas automatizadas:** 23 pruebas unitarias y 46 de navegador, en escritorio y celular. Cubren enlaces, SEO, rendimiento, navegación con teclado, el formulario con y sin JavaScript, y casos límite.
+- **Accesibilidad:** cumple WCAG 2.1 AA según la auditoría automática, con navegación por teclado, foco visible y áreas táctiles de 44 px o más.
+- **Rendimiento:** carga principal en menos de 2,5 s, sin saltos de diseño (CLS por debajo de 0,1) y menos de 1 MB por página.
+- **Seguridad:** Content Security Policy, HSTS, protección contra clickjacking, sin datos personales en los registros del servidor y 0 dependencias vulnerables. El análisis completo está en [AUDITORIA.md](AUDITORIA.md).
 
-```bash
-npm install
-npm run dev        # http://localhost:3000
-```
+## Arquitectura
 
-| Comando | Qué hace |
-|---|---|
-| `npm test` | Pruebas unitarias (Vitest) |
-| `npm run test:e2e` | Pruebas de navegador y de accesibilidad (Playwright; compila el sitio). La primera vez: `npx playwright install chromium` |
-| `npm run lint` | Análisis estático (ESLint) |
-| `npm run build` | Build de producción |
-| `npm start` | Sirve el build |
-
-## Variables de entorno
-Copia `.env.example` como `.env.local`. **Ninguna es obligatoria:** sin `RESEND_API_KEY`, el formulario funciona en *modo demo*, es decir, valida y registra la solicitud en el log del servidor.
-
-| Variable | Uso |
-|---|---|
-| `NEXT_PUBLIC_SITE_URL` | URL pública (canonical, sitemap, Open Graph) |
-| `RESEND_API_KEY` | API key de Resend para enviar correos |
-| `CONTACT_TO_EMAIL` | Correo que recibe las solicitudes |
-| `CONTACT_FROM_EMAIL` | Remitente verificado (opcional) |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Activan Cloudflare Turnstile en el formulario |
-
-## Desplegar en Vercel
-1. Sube el repositorio a GitHub.
-2. En [vercel.com](https://vercel.com), entra a **Add New Project** e importa el repositorio.
-3. Agrega `NEXT_PUBLIC_SITE_URL` (y, si quieres, las variables de Resend) y pulsa **Deploy**.
-
-## Estructura
 ```
 src/
-  app/
-    page.tsx                 Portada
-    servicios/ proyectos/ nosotros/
-    contacto/                Página, formulario (cliente) y Server Action
-    opengraph-image.tsx      Imagen para compartir en redes
-    icon.svg, sitemap.ts, robots.ts
-  components/                Header, Footer, Logo, PlantDrawing, filas de servicio y casos
-  lib/
-    site.ts                  Contenido editable
-    contact-schema.ts        Reglas de validación (Zod)
-    contact.ts               Lógica del formulario, límite de envíos y envío por Resend
-    *.test.ts                Pruebas
+  app/          Páginas, formulario de contacto (Server Action), SEO e imagen para redes
+  components/   Encabezado, pie de página, logo, plano animado y tarjetas
+  lib/          Contenido del sitio, validación y lógica del formulario, con sus pruebas
+e2e/            Pruebas de navegador y accesibilidad
 ```
 
-## Limitaciones y próximos pasos
-- El límite de envíos vive en la memoria del servidor; en Vercel es un freno básico. Para producción conviene Upstash Rate Limit o Cloudflare Turnstile.
-- No tiene panel administrativo: el contenido se edita en `site.ts`. Una segunda versión podría usar un CMS como Sanity o Payload.
-- Faltan fotos reales del cliente: el plano funciona como ilustración principal y las fotos se agregarían con `next/image`.
+Todo el contenido (servicios, casos, cifras y datos de contacto) está centralizado en un solo archivo, separado de los componentes, para poder adaptar el sitio a otra empresa sin tocar el diseño.
+
+## Alcance
+
+Para una versión en producción con un cliente real, los siguientes pasos serían:
+
+- Fotografías reales de los trabajos de la empresa.
+- Un panel o CMS para que la empresa edite su contenido.
+- Un límite de envíos compartido entre servidores, por ejemplo con Upstash.
