@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/*
+  Sistema visual VERTEX: "plano técnico".
+  Papel de dibujo frío, tinta azul marino, trazo azul de plano y un naranja
+  de señalización reservado para emergencias y referencias del plano.
+*/
+@theme {
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
+
+  --color-paper: #f1f3f0;
+  --color-paper-deep: #e4e8e5;
+  --color-rule: #cfd6dc;
+  --color-ink: #13233a;
+  --color-ink-soft: #2a3b52;
+  --color-steel: #55616e;
+  --color-line: #3d6a99;
+  --color-line-soft: #a9bdd2;
+  --color-signal: #c8410f;
+  --color-signal-bright: #ef5b1f;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Cuadrícula de papel de dibujo (5 mm / 25 mm) */
+.drafting-grid {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(var(--color-paper-deep) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-paper-deep) 1px, transparent 1px),
+    linear-gradient(var(--color-rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+  background-size:
+    16px 16px,
+    16px 16px,
+    80px 80px,
+    80px 80px;
+  background-position: -1px -1px;
+}
+
+/* Trazado del plano: cada línea se dibuja una sola vez al cargar */
+.plan-stroke {
+  stroke-dasharray: 1;
+  animation: plan-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.plan-mark {
+  animation: plan-mark 0.5s ease-out both;
+}
+
+@keyframes plan-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes plan-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-signal-bright);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .plan-stroke,
+  .plan-mark {
+    animation: none;
+  }
+}
